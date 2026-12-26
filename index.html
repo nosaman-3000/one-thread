@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ONE THREAD</title>
+<meta name="description" content="Follow one payment through a valley made of real Ethereum data. Six places, live.">
+<meta property="og:title" content="ONE THREAD"><meta property="og:type" content="website"><meta property="og:description" content="Follow one payment through a valley made of real Ethereum data. Six places, live."><meta property="og:url" content="https://tech.nosaman.com/one-thread/"><meta property="og:image" content="https://tech.nosaman.com/one-thread/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 8 8%27%3E%3Crect width=%278%27 height=%278%27/%3E%3Cpath d=%27M4 0v8%27 stroke=%27%23ff2f8e%27 stroke-width=%272%27/%3E%3C/svg%3E">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..900&display=block">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head>
+<body data-world="home">
+<main><canvas id="view" tabindex="0" aria-label="The landscape. Drag to turn, scroll or pinch to go closer, tap a thing to read it. Arrow keys and Enter work too."></canvas><div id="labels"></div></main>
+<header id="top"><button id="home"></button><nav id="works" aria-label="The five places"></nav><div id="ends"><button id="hold">pause</button><button id="out">look around</button><button id="sound" aria-pressed="true">sound on</button><button id="about">about</button></div></header>
+<canvas id="skin" aria-hidden="true"></canvas>
+<div id="cover"><h1></h1><p></p><button class="btn"><span></span></button><button class="quiet">or look around first</button></div>
+<section id="tell" aria-live="polite"></section>
+<aside id="card" hidden></aside>
+<footer id="pulse"><canvas id="beat"></canvas><button id="state" aria-label="The newest block"></button></footer>
+<div id="tip" hidden></div><div id="say" hidden></div>
+<section id="page" hidden></section>
+<noscript><p class="plain">This work is drawn by code in your browser. It needs JavaScript.</p></noscript>
+<script type="module" src="app.js"></script>
+</body></html>

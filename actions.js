@@ -1,0 +1,11 @@
+// What did a transaction do? Said in plain words, from the first four bytes of what it asked for.
+export const KINDS = { p: 'a plain payment', t: 'a digital dollar or token', g: 'another program', c: 'a new program' };
+export const ACTS = ['sent ether', 'sent a token', 'gave permission to a program', 'swapped one coin for another', 'used a smart wallet', 'brought a bundle from a fast network', 'wrote a new program', 'made something new', 'wrapped or unwrapped ether', 'used another program', 'sent digital dollars'];
+const SEL = { a9059cbb: 1, '23b872dd': 1, '095ea7b3': 2, '3593564c': 3, '24856bc3': 3, '38ed1739': 3, '7ff36ab5': 3, '18cbafe5': 3, '8803dbee': 3, fb3bdb41: 3, '791ac947': 3, b6f9de95: 3, '5c11d795': 3, '04e45aaf': 3, '414bf389': 3, '5ae401dc': 3, ac9650d8: 3, '5f575529': 3, '12aa3caf': 3, '07ed2379': 3, '765e827f': 4, '1fad948c': 4, '34fcd5be': 4, '6a761202': 4, '1249c58b': 7, a0712d68: 7, '40c10f19': 7, d0e30db0: 8, '2e1a7d4d': 8 };
+export const DOLLARS = { '0xdac17f958d2ee523a2206206994597c13d831ec7': 'USDT', '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48': 'USDC' };
+import { NETS } from './kinds.js'; const LANDS = Object.fromEntries(Object.entries(NETS).filter(([, n]) => n.lands).map(([k, n]) => [n.lands, k]));
+// one transaction, cut down: [act, dollars or 0, ether, gas, tip in gwei, network it brings]. No address is kept
+export const readTx = (t, base) => { const to = t.to?.toLowerCase(), sel = t.input.slice(2, 10), eth = Number(BigInt(t.value)) / 1e18; let act = !to ? 6 : LANDS[to] ? 5 : t.input === '0x' ? 0 : SEL[sel] ?? 9, usd = 0;
+  if (DOLLARS[to] && (sel === 'a9059cbb' || sel === '23b872dd')) { act = 10; try { usd = Number(BigInt('0x' + t.input.slice(sel === 'a9059cbb' ? 74 : 138, sel === 'a9059cbb' ? 138 : 202))) / 1e6 } catch { usd = 0 } if (!(usd < 1e11)) usd = 0 }
+  const price = t.gasPrice ? parseInt(t.gasPrice) / 1e9 : 0, tip = t.blockNumber ? Math.max(0, price - base) : t.maxPriorityFeePerGas ? parseInt(t.maxPriorityFeePerGas) / 1e9 : Math.max(0, price - base); return [act, +usd.toPrecision(6), +eth.toPrecision(5), parseInt(t.gas), +tip.toPrecision(4), LANDS[to] || 0] };
+export const kindOfAct = a => a === 0 ? 'p' : a === 1 || a === 10 || a === 2 ? 't' : a === 6 ? 'c' : 'g';

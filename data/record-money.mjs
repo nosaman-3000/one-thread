@@ -1,0 +1,5 @@
+// Makes money.json, the rivers and houses of JOIN, out of moves.json and hands.json.   node data/record-money.mjs
+import fs from 'node:fs'; const dir = new URL('./', import.meta.url), m = JSON.parse(fs.readFileSync(new URL('moves.json', dir))), h = JSON.parse(fs.readFileSync(new URL('hands.json', dir)));
+const SIZE = [1e6, 1e5, 1e4, 0], cells = [], cum = []; let sum = 0; for (let i = 0; i < m.count; i++) { const k = +m.k[i]; if (k < 6) { const c = cells[k * 4 + SIZE.findIndex(x => m.u[i] >= x)] ??= [0, 0]; c[0] += m.u[i]; c[1]++ } sum += m.u[i]; if (i < 1000) cum.push(Math.round(sum)) }
+const streams = []; cells.forEach((c, i) => c && streams.push([i >> 2, i % 4, Math.round(c[0]), c[1]]));
+fs.writeFileSync(new URL('./money.json', import.meta.url), JSON.stringify({ from: m.blocks[0][1], to: m.blocks.at(-1)[1], blocks: m.blocks.length, count: m.count, empty: m.kinds[6][0], total: m.money, uses: m.kinds.slice(0, 6), streams, cum, top: Array.from(m.u).slice(0, 200).map(Math.round), wallets: h.senders, houses: h.rows.slice(0, 41).map(r => [r[0], Math.round(r[1]), r[2].length]) }));
