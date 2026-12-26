@@ -193,3 +193,5 @@ body{--quiet:color-mix(in srgb,var(--ink) 12%,var(--paper));--quiet2:color-mix(i
 @media(max-width:760px){body:not(.film) .net.run b{font-size:15px}}
 #sound{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}#sound svg{flex:none}.film #sound{min-width:30px;justify-content:center}
 @media(max-width:760px){#sound{gap:4px}#sound span{display:none}#sound{min-width:34px;justify-content:center}}
+/* in the story the names are only names: a finger on them opens nothing */
+.film #labels *{pointer-events:none!important}
