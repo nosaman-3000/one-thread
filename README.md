@@ -3,6 +3,8 @@
 
 One valley and five places about how money moves on Ethereum, drawn live from its real data. By [Noam Sa-Man](https://nosaman.com) (NOSAMAN), for ETHChiangmai, 26 and 27 December 2026.
 
+**See it live: https://tech.nosaman.com/ethcnx/**
+
 You put a coin in an old toy and follow it: into the mouth of a snake, over its whole body to the tail, up to the sun, down to the river, and as a lantern into a loom, where every stitch is one real payment.
 
 ![The same places on a phone](docs/phone.jpg)
